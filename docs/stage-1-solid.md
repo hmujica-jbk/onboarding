@@ -3,7 +3,7 @@
 Ejercicio: tomar un componente que hace **fetch + formateo + render** y rehacerlo para que cumpla **SRP + DIP**.
 
 - **Datos:** API pública [DummyJSON](https://dummyjson.com/docs/users) (`https://dummyjson.com/users`), usuarios ficticios, sin clave.
-- **Verlo funcionando:** `npm run dev` → [http://localhost:3000/usuarios](http://localhost:3000/usuarios)
+- **Verlo funcionando:** `npm run dev` → [http://localhost:3000](http://localhost:3000) (página principal)
 - **Antes:** commit `Stage 1 (antes)` → `git show HEAD~1:src/features/users/UserDirectory.tsx`
 - **Después:** carpeta [`src/features/users/`](../src/features/users/)
 
