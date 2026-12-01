@@ -30,6 +30,19 @@ npx tsc --noEmit      # tipos OK
 - Server Components por defecto; `"use client"` solo cuando hace falta estado o eventos del navegador.
 - Estilos con clases de Tailwind; nada de CSS suelto salvo `globals.css`.
 
+## Estructura de una feature (SRP + DIP)
+
+Cada feature vive en `src/features/<nombre>/` y separa responsabilidades (ejemplo: `features/users/`, ver [docs/stage-1-solid.md](docs/stage-1-solid.md)):
+
+- **`types.ts`** — contratos (datos de la API, datos listos para mostrar, firma de la fuente de datos).
+- **`*Service.ts`** — acceso a datos concreto (`fetch`). Es lo único que conoce URLs.
+- **`format*.ts`** — funciones puras de formateo: sin React, sin red, fáciles de testear.
+- **`use*.ts`** — custom hook con la lógica de datos y estado; recibe la fuente inyectada.
+- **Componentes de render** — reciben por props solo lo que pintan, nunca hacen `fetch`.
+- **Contenedor** — conecta el hook con los componentes de render.
+
+Pregunta antes de dar un componente por terminado: ¿cuántos actores distintos podrían pedirme cambiarlo?
+
 ## Tests
 
 - Los tests viven en `src/__tests__/` o junto al archivo como `*.test.ts(x)`.

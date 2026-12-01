@@ -36,11 +36,12 @@ npm run dev      # http://localhost:3000
 
 ```
 src/
-├── app/          # Rutas (App Router): layout, page y estilos globales
+├── app/          # Rutas (App Router): layout, páginas y estilos globales
+├── features/     # Código por feature: tipos, servicio, formateo, hooks y componentes
 └── __tests__/    # Tests con Vitest + Testing Library
 ```
 
-El alias `@/` apunta a `src/`.
+El alias `@/` apunta a `src/`. El ejercicio de SOLID (etapa 1) está explicado en [docs/stage-1-solid.md](docs/stage-1-solid.md).
 
 ## Antes de cada commit
 
