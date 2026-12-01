@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    // Avatares de la API pública de prueba DummyJSON
+    remotePatterns: [new URL("https://dummyjson.com/icon/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {
