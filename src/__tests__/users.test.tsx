@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { calculateAge, formatUser, toPhoneHref } from "@/features/users/formatUser";
 import { UserList } from "@/features/users/UserList";
-import { useUsers } from "@/features/users/useUsers";
+import { getUserCards } from "@/features/users/getUserCards";
 import type { ApiUser, LoadUsers } from "@/features/users/types";
 
 afterEach(() => {
@@ -67,22 +67,18 @@ describe("UserList (solo render)", () => {
   });
 });
 
-describe("useUsers (fuente de datos inyectada)", () => {
+describe("getUserCards (fuente de datos y fecha inyectadas)", () => {
   test("devuelve los usuarios formateados", async () => {
     const loadUsers: LoadUsers = () => Promise.resolve([apiUser]);
-    const { result } = renderHook(() => useUsers(loadUsers));
 
-    expect(result.current.status).toBe("loading");
-    await waitFor(() => expect(result.current.status).toBe("success"));
-    if (result.current.status !== "success") throw new Error("estado inesperado");
-    expect(result.current.users).toHaveLength(1);
-    expect(result.current.users[0].fullName).toBe("Ada Prueba");
+    const cards = await getUserCards(loadUsers, TODAY);
+
+    expect(cards).toEqual([formatUser(apiUser, TODAY)]);
   });
 
-  test("expone el error si la carga falla", async () => {
+  test("propaga el error para que lo capture el error boundary", async () => {
     const loadUsers: LoadUsers = () => Promise.reject(new Error("HTTP 500"));
-    const { result } = renderHook(() => useUsers(loadUsers));
 
-    await waitFor(() => expect(result.current).toEqual({ status: "error", error: "HTTP 500" }));
+    await expect(getUserCards(loadUsers, TODAY)).rejects.toThrow("HTTP 500");
   });
 });

@@ -1,16 +1,17 @@
-"use client";
+import { connection } from "next/server";
+import { getUserCards } from "./getUserCards";
+import { UserSearch } from "./UserSearch";
 
-import { UserList } from "./UserList";
-import { useUsers } from "./useUsers";
+/**
+ * Server Component (sin "use client"): trae los datos en el servidor y
+ * le pasa a la isla de cliente solo datos serializables, ya formateados.
+ * No hay estado de carga ni de error acá: los resuelven <Suspense> y el
+ * error boundary que lo envuelven en la página.
+ */
+export async function UserDirectory() {
+  // La edad depende del día de hoy: se calcula por request, no en el build.
+  await connection();
+  const users = await getUserCards();
 
-/** Contenedor: conecta el hook con la vista y decide qué estado mostrar. */
-export function UserDirectory() {
-  const state = useUsers();
-
-  if (state.status === "loading") return <p className="text-zinc-500">Cargando usuarios…</p>;
-  if (state.status === "error") {
-    return <p className="text-red-600">No se pudieron cargar los usuarios: {state.error}</p>;
-  }
-
-  return <UserList users={state.users} />;
+  return <UserSearch users={users} />;
 }

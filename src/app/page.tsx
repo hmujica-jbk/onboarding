@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import { UserDirectory } from "@/features/users/UserDirectory";
+import { UserDirectoryErrorBoundary } from "@/features/users/UserDirectoryErrorBoundary";
+import { UserDirectorySkeleton } from "@/features/users/UserDirectorySkeleton";
 
 export default function Home() {
   return (
@@ -18,7 +21,12 @@ export default function Home() {
           .
         </p>
       </header>
-      <UserDirectory />
+      {/* Error > Suspense > datos: el boundary de error envuelve al de carga. */}
+      <UserDirectoryErrorBoundary>
+        <Suspense fallback={<UserDirectorySkeleton />}>
+          <UserDirectory />
+        </Suspense>
+      </UserDirectoryErrorBoundary>
     </main>
   );
 }
