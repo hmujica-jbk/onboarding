@@ -41,7 +41,7 @@ src/
 └── __tests__/    # Tests con Vitest + Testing Library
 ```
 
-El alias `@/` apunta a `src/`. El ejercicio de SOLID (etapa 1) está explicado en [docs/stage-1-solid.md](docs/stage-1-solid.md).
+El alias `@/` apunta a `src/`. El ejercicio de SOLID (etapa 1) está explicado en [docs/stage-1-solid.md](docs/stage-1-solid.md) y el de design patterns (etapa 2) en [docs/stage-2-patterns.md](docs/stage-2-patterns.md).
 
 ## Antes de cada commit
 

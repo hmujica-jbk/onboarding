@@ -5,7 +5,7 @@ Ejercicio: tomar un componente que hace **fetch + formateo + render** y rehacerl
 - **Datos:** API pública [DummyJSON](https://dummyjson.com/docs/users) (`https://dummyjson.com/users`), usuarios ficticios, sin clave.
 - **Verlo funcionando:** `npm run dev` → [http://localhost:3000](http://localhost:3000) (página principal)
 - **Antes:** commit `Stage 1 (antes)` → `git show HEAD~1:src/features/users/UserDirectory.tsx`
-- **Después:** carpeta [`src/features/users/`](../src/features/users/)
+- **Después:** commit `Stage 1 (después)` → `git log --oneline --grep "Stage 1"` (en la etapa 2 el fetch pasó al servidor, ver [stage-2-patterns.md](stage-2-patterns.md))
 
 ## Antes
 

@@ -37,9 +37,17 @@ Cada feature vive en `src/features/<nombre>/` y separa responsabilidades (ejempl
 - **`types.ts`** — contratos (datos de la API, datos listos para mostrar, firma de la fuente de datos).
 - **`*Service.ts`** — acceso a datos concreto (`fetch`). Es lo único que conoce URLs.
 - **`format*.ts`** — funciones puras de formateo: sin React, sin red, fáciles de testear.
-- **`use*.ts`** — custom hook con la lógica de datos y estado; recibe la fuente inyectada.
+- **`get*.ts`** — carga + formateo en el servidor; recibe la fuente inyectada.
+- **`use*.ts`** — custom hook solo si hay lógica de estado reutilizable en el cliente (si una función alcanza, va la función).
 - **Componentes de render** — reciben por props solo lo que pintan, nunca hacen `fetch`.
-- **Contenedor** — conecta el hook con los componentes de render.
+- **Contenedor** — Server Component async que trae los datos y los pasa a la isla de cliente.
+
+## Server / Client (ver [docs/stage-2-patterns.md](docs/stage-2-patterns.md))
+
+- Datos que no dependen de la interacción se traen en un Server Component, no en `useEffect`.
+- `"use client"` en la hoja interactiva más chica posible; a la frontera solo cruzan datos serializables.
+- Carga con `<Suspense fallback>` y error con un error boundary (`catchError` / `error.tsx`), no estados manuales.
+- Context para estado compartido que cambia poco; un store (Zustand) solo si cambia seguido y lo leen muchos.
 
 Pregunta antes de dar un componente por terminado: ¿cuántos actores distintos podrían pedirme cambiarlo?
 
